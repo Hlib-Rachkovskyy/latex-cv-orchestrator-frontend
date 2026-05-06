@@ -1,7 +1,7 @@
-import { useCvGenerator } from './hooks/useCvGenerator';
-import { Sidebar } from './components/Sidebar';
-import { LatexEditor } from './components/LatexEditor';
-import { PdfPreview } from './components/PdfPreview';
+import { useCvGenerator } from './features/cv-generator/hooks/useCvGenerator';
+import { Sidebar } from './features/cv-generator/components/Sidebar';
+import { LatexEditor } from './features/cv-generator/components/LatexEditor';
+import { PdfPreview } from './features/cv-generator/components/PdfPreview';
 
 function App() {
   const {
@@ -18,7 +18,7 @@ function App() {
   } = useCvGenerator();
 
   return (
-    <div className="dashboard-container">
+    <div className="flex h-screen w-screen">
       <Sidebar 
         apiKey={apiKey} setApiKey={setApiKey}
         jsonInput={jsonInput} setJsonInput={setJsonInput}
@@ -26,7 +26,7 @@ function App() {
         generateCv={generateCv}
         aiState={aiState}
       />
-      <div className="main-content">
+      <div className="flex-1 flex overflow-hidden">
         <LatexEditor 
           latexCode={latexCode}
           updateLatex={updateLatex}

@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
-import { runAIPipeline } from '../services/aiPipeline';
-import type { AIState } from '../services/aiPipeline';
-import { compilePdf } from '../services/pdfCompiler';
+import { runAIPipeline } from '../api/aiPipeline';
+import type { AIState } from '../api/aiPipeline';
+import { compilePdf } from '../api/pdfCompiler';
 
 export const useCvGenerator = () => {
   const [apiKey, setApiKey] = useState('');
